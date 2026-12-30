@@ -1,0 +1,361 @@
+/* ---------- Card Game View (Navy-to-Ink Scrapbook Stage) ---------- */
+.game-shell{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  padding:8px 0 32px;
+  text-align:center;
+  position:relative;
+}
+.game-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+.game-back-btn,
+#gear{
+  padding:8px 16px;
+  font-size:.88rem;
+  font-weight:600;
+  background:rgba(12,12,16,.55);
+  color:var(--paper);
+  border:2px solid rgba(250,248,240,.35);
+  border-radius:99px;
+}
+.game-back-btn:hover,
+#gear:hover{
+  background:var(--ink);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.game-topbar svg{
+  width:15px;
+  height:15px;
+  display:block;
+}
+.game-title{
+  margin:0 0 6px;
+  font-size:clamp(2.4rem,9vw,3.4rem);
+  font-weight:700;
+  line-height:1.1;
+  color:var(--accent);
+}
+.game-subtitle{
+  margin:0 0 24px;
+  font-size:.98rem;
+  color:rgba(250,248,240,.8);
+  text-wrap:balance;
+}
+
+/* Scrapbook Paper Form Panel for Setup */
+#setup{
+  position:relative;
+}
+.game-field-label{
+  display:block;
+  text-align:left;
+  font-size:.92rem;
+  font-weight:600;
+  color:var(--paper);
+  margin:0 0 8px;
+}
+.game-shell textarea,
+.game-shell select,
+.game-shell input{
+  width:100%;
+  background:var(--paper);
+  color:var(--ink);
+  border:2px solid var(--paper);
+  border-radius:10px;
+  padding:12px 14px;
+  font:500 1rem var(--font-main);
+  line-height:1.5;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.game-shell textarea::placeholder,
+.game-shell input::placeholder{
+  color:rgba(12,12,16,.42);
+}
+.game-shell textarea:focus,
+.game-shell select:focus,
+.game-shell input:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,189,11,.28);
+}
+.game-shell textarea{
+  resize:vertical;
+  min-height:128px;
+}
+.game-actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:16px;
+}
+.game-actions-row{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+#draw{
+  width:100%;
+  padding:14px 22px;
+  font-size:1.05rem;
+  font-weight:700;
+}
+#skip,#again,#reset{
+  padding:9px 18px;
+  font-size:.9rem;
+  font-weight:600;
+}
+#err{
+  margin:10px 0 0;
+  font-size:.92rem;
+  color:var(--accent);
+  font-weight:500;
+  min-height:1.4em;
+}
+#turn{
+  margin:0 0 18px;
+  font-size:1.35rem;
+  font-weight:700;
+  color:var(--accent);
+}
+
+/* ---------- Card Deck & Flip (Polaroid #000 seamless match for logo.png) ---------- */
+#card{
+  width:min(100%,310px);
+  aspect-ratio:3/4;
+  margin:0 auto 22px;
+  perspective:1200px;
+  cursor:pointer;
+}
+#inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.flip #inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:4px;
+  border:8px solid var(--paper);
+  border-bottom-width:24px;
+  background:#000;
+  box-shadow:0 20px 48px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.face img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:18px;
+  display:block;
+}
+#front{
+  transform:rotateY(180deg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:28px 24px;
+  color:var(--ink);
+  background:var(--accent);
+  border-color:var(--paper);
+}
+#front.c{
+  background:var(--navy);
+  color:var(--paper);
+}
+#type{
+  font-size:.88rem;
+  font-weight:700;
+  opacity:.82;
+  margin-bottom:10px;
+}
+#text{
+  font-size:1.5rem;
+  font-weight:700;
+  line-height:1.45;
+  text-wrap:balance;
+}
+#text .card-penalty{
+  display:block;
+  margin-top:20px;
+  padding-top:12px;
+  font-size:1rem;
+  font-weight:500;
+  border-top:2px solid currentColor;
+  opacity:.9;
+  text-wrap:balance;
+}
+
+#held{
+  text-align:left;
+  list-style:none;
+  padding:0;
+  margin:22px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+#held:empty{display:none}
+#held li{
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:.92rem;
+  font-weight:500;
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+
+.game-shell details{
+  margin-top:24px;
+  text-align:left;
+  background:rgba(12,12,16,.65);
+  border:2px solid rgba(250,248,240,.22);
+  border-radius:12px;
+  padding:14px 16px;
+}
+.game-shell details summary{
+  cursor:pointer;
+  font-weight:600;
+  font-size:.96rem;
+  color:var(--paper);
+}
+.game-shell details select,
+.game-shell details input{
+  margin-top:10px;
+}
+#add{
+  margin-top:12px;
+  width:100%;
+}
+#added{
+  margin:8px 0 0;
+  font-size:.9rem;
+  color:var(--accent);
+  min-height:1.2em;
+}
+#reset{
+  margin-top:18px;
+}
+
+/* ---------- Card Fan (Polaroid Scrapbook, pure #000 inside matching logo.png) ---------- */
+#fan{
+  position:relative;
+  height:256px;
+  margin:0 auto 22px;
+  cursor:pointer;
+  isolation:isolate;
+}
+#fan img{
+  position:absolute;
+  left:50%;
+  top:18px;
+  width:150px;
+  height:208px;
+  margin-left:-75px;
+  padding:12px;
+  object-fit:contain;
+  background:#000;
+  border:7px solid var(--paper);
+  border-bottom-width:22px;
+  border-radius:3px;
+  box-shadow:0 16px 34px rgba(0,0,0,.55);
+  transform-origin:50% 118%;
+  transform:rotate(var(--r));
+  animation:deal .7s cubic-bezier(.22,1,.36,1) backwards;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+#fan:hover img,
+#fan.open img{
+  transform:rotate(calc(var(--r)*1.45));
+}
+
+#start{
+  width:100%;
+  font-size:1.08rem;
+  font-weight:700;
+  padding:14px 22px;
+  margin-top:14px;
+  border-color:var(--accent);
+}
+
+/* ---------- Voice Settings Dialog ---------- */
+#pop{
+  width:min(92vw,380px);
+  background:var(--paper);
+  color:var(--ink);
+  border:0;
+  border-radius:14px;
+  box-shadow:0 28px 64px rgba(0,0,0,.6);
+  text-align:left;
+  padding:24px;
+}
+#pop::backdrop{
+  background:rgba(12,12,16,.76);
+  backdrop-filter:blur(4px);
+}
+#pop h2{
+  margin:0 0 18px;
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--ink);
+}
+#popbody label{
+  display:block;
+  margin-top:14px;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--navy);
+}
+#popbody select{
+  width:100%;
+  margin-top:6px;
+  background:#fff;
+  color:var(--ink);
+  border:2px solid rgba(12,12,16,.18);
+  border-radius:10px;
+  padding:10px 12px;
+  font:500 .96rem var(--font-main);
+}
+#popbody input[type="range"]{
+  width:100%;
+  margin-top:8px;
+  accent-color:var(--navy);
+}
+#mute{
+  width:100%;
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
+#mute:hover{
+  background:var(--navy);
+  border-color:var(--navy);
+}
+#voice{
+  font-size:.86rem;
+  color:rgba(12,12,16,.68);
+  margin:14px 0 0;
+  line-height:1.5;
+}
+#close{
+  margin-top:20px;
+  width:100%;
+}
+
+@keyframes deal{from{transform:translateY(64px) rotate(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #inner,#fan img{animation:none;transition:none}
+}

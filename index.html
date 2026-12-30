@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>หัวเชื้อสตูดิโอ</title>
+  <meta name="description" content="เว็บไซต์ทางการของช่อง หัวเชื้อสตูดิโอ นับถอยหลังปีใหม่ 2570 และเกมไพ่หัวเชื้อเล่นกับเพื่อน">
+  <meta name="theme-color" content="#ffbd0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="หัวเชื้อสตูดิโอ — นับถอยหลังปีใหม่ 2570">
+  <meta property="og:description" content="มาร่วมนับถอยหลังสู่ปีใหม่ 2570 ดูผลงานของหัวเชื้อสตูดิโอ และเล่นเกมไพ่การ์ดหัวเชื้อกับเพื่อน">
+  <meta property="og:image" content="assets/images/logo.png">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/card-game.css">
+</head>
+<body data-page="countdown">
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <nav class="nav-menu" id="navMenu" aria-label="เมนูหลัก">
+      <a class="nav-link" href="#home" data-route="home">หน้าแรก</a>
+      <a class="nav-link game-pill" href="#game-card" data-route="game-card">เกมไพ่</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="เปิดเมนู" hidden></button>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- ============ COUNTDOWN (INITIAL LANDING) ============ -->
+  <section id="view-countdown" data-view="countdown">
+    <div class="countdown-sky" aria-hidden="true">
+      <canvas id="fireworksCanvas"></canvas>
+      <svg class="countdown-skyline" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" fill="none">
+        <!-- Back skyline layer -->
+        <path fill="#101836" d="M0,280 L0,190 L55,190 L55,148 L92,148 L92,190 L135,190 L135,112 L196,112 L196,174 L240,174 L240,94 L276,94 L276,72 L286,72 L286,94 L322,94 L322,162 L370,162 L370,126 L432,126 L432,182 L495,182 L495,62 L528,62 L528,38 L538,38 L538,62 L572,62 L572,158 L628,158 L628,120 L692,120 L692,170 L748,170 L748,84 L818,84 L818,146 L878,146 L878,54 L916,54 L916,28 L926,28 L926,54 L962,54 L962,138 L1022,138 L1022,102 L1086,102 L1086,166 L1140,166 L1140,78 L1204,78 L1204,140 L1258,140 L1258,108 L1326,108 L1326,164 L1382,164 L1382,130 L1440,130 L1440,280 Z"/>
+        <!-- Front skyline layer -->
+        <path fill="#0c0c10" d="M0,280 L0,214 L38,214 L38,172 L106,172 L106,204 L162,204 L162,138 L218,138 L218,188 L272,188 L272,118 L314,118 L314,104 L344,104 L344,118 L358,118 L358,196 L412,196 L412,148 L474,148 L474,202 L532,202 L532,124 L594,124 L594,178 L650,178 L650,92 L678,92 L678,76 L706,76 L706,92 L728,92 L728,166 L786,166 L786,132 L846,132 L846,192 L904,192 L904,112 L978,112 L978,168 L1038,168 L1038,128 L1106,128 L1106,184 L1164,184 L1164,98 L1212,98 L1212,82 L1234,82 L1234,98 L1252,98 L1252,172 L1312,172 L1312,136 L1374,136 L1374,194 L1440,194 L1440,280 Z"/>
+        <!-- Lit windows -->
+        <g fill="#ffbd0b" opacity="0.82">
+          <rect x="52" y="186" width="6" height="8"/><rect x="66" y="186" width="6" height="8"/><rect x="80" y="202" width="6" height="8"/><rect x="52" y="218" width="6" height="8"/>
+          <rect x="176" y="152" width="6" height="8"/><rect x="190" y="152" width="6" height="8"/><rect x="176" y="170" width="6" height="8"/><rect x="200" y="188" width="6" height="8"/><rect x="176" y="206" width="6" height="8"/>
+          <rect x="288" y="132" width="6" height="9"/><rect x="304" y="132" width="6" height="9"/><rect x="320" y="132" width="6" height="9"/><rect x="336" y="132" width="6" height="9"/>
+          <rect x="288" y="152" width="6" height="9"/><rect x="320" y="152" width="6" height="9"/><rect x="304" y="172" width="6" height="9"/><rect x="336" y="172" width="6" height="9"/><rect x="288" y="192" width="6" height="9"/>
+          <rect x="428" y="164" width="6" height="8"/><rect x="444" y="164" width="6" height="8"/><rect x="458" y="182" width="6" height="8"/><rect x="428" y="200" width="6" height="8"/>
+          <rect x="548" y="140" width="6" height="9"/><rect x="564" y="140" width="6" height="9"/><rect x="548" y="160" width="6" height="9"/><rect x="578" y="160" width="6" height="9"/><rect x="564" y="180" width="6" height="9"/>
+          <rect x="664" y="110" width="6" height="9"/><rect x="680" y="110" width="6" height="9"/><rect x="696" y="110" width="6" height="9"/><rect x="664" y="132" width="6" height="9"/><rect x="696" y="132" width="6" height="9"/><rect x="680" y="154" width="6" height="9"/><rect x="710" y="154" width="6" height="9"/><rect x="664" y="176" width="6" height="9"/>
+          <rect x="802" y="148" width="6" height="8"/><rect x="818" y="148" width="6" height="8"/><rect x="802" y="168" width="6" height="8"/><rect x="830" y="186" width="6" height="8"/>
+          <rect x="920" y="128" width="6" height="9"/><rect x="936" y="128" width="6" height="9"/><rect x="952" y="128" width="6" height="9"/><rect x="920" y="150" width="6" height="9"/><rect x="952" y="150" width="6" height="9"/><rect x="936" y="172" width="6" height="9"/><rect x="920" y="194" width="6" height="9"/>
+          <rect x="1054" y="144" width="6" height="8"/><rect x="1072" y="144" width="6" height="8"/><rect x="1088" y="162" width="6" height="8"/><rect x="1054" y="180" width="6" height="8"/>
+          <rect x="1180" y="114" width="6" height="9"/><rect x="1198" y="114" width="6" height="9"/><rect x="1216" y="114" width="6" height="9"/><rect x="1232" y="114" width="6" height="9"/>
+          <rect x="1180" y="136" width="6" height="9"/><rect x="1216" y="136" width="6" height="9"/><rect x="1198" y="158" width="6" height="9"/><rect x="1232" y="158" width="6" height="9"/><rect x="1180" y="180" width="6" height="9"/>
+          <rect x="1328" y="152" width="6" height="8"/><rect x="1344" y="152" width="6" height="8"/><rect x="1328" y="172" width="6" height="8"/><rect x="1358" y="190" width="6" height="8"/>
+        </g>
+        <g fill="#faf8f0" opacity="0.45">
+          <rect x="150" y="128" width="4" height="6"/><rect x="164" y="128" width="4" height="6"/><rect x="510" y="78" width="4" height="6"/><rect x="524" y="96" width="4" height="6"/>
+          <rect x="764" y="102" width="4" height="6"/><rect x="780" y="102" width="4" height="6"/><rect x="894" y="70" width="4" height="6"/><rect x="910" y="88" width="4" height="6"/>
+          <rect x="1156" y="94" width="4" height="6"/><rect x="1172" y="112" width="4" height="6"/><rect x="1276" y="124" width="4" height="6"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="countdown-stage">
+      <div class="countdown-script" aria-hidden="true">Huachuea</div>
+      <p class="countdown-eyebrow" id="countdownBadge">นับถอยหลังสู่ปีใหม่ 2570 (2027)</p>
+      <h1 class="countdown-heading" id="countdownHeading">เหลือเวลาอีก</h1>
+      <div class="countdown-final" id="countdownFinal" aria-live="assertive" hidden>10</div>
+      <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off" aria-label="นับถอยหลังปีใหม่">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdDays">00</span>
+          <span class="countdown-label">วัน</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdHours">00</span>
+          <span class="countdown-label">ชั่วโมง</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdMinutes">00</span>
+          <span class="countdown-label">นาที</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdSeconds">00</span>
+          <span class="countdown-label">วินาที</span>
+        </div>
+      </div>
+      <div class="countdown-meta" id="countdownMeta">
+        <div class="countdown-progress-track" aria-hidden="true">
+          <div class="countdown-progress-bar" id="countdownProgress"></div>
+        </div>
+        <div class="countdown-footer-row">
+          <p class="countdown-target" id="countdownTarget">วันที่ 1 มกราคม 2570 เวลา 00:00 น.</p>
+          <span class="countdown-percent" id="countdownPercent">0%</span>
+        </div>
+      </div>
+      <article class="greeting-card" id="greetingCard" aria-label="การ์ดอวยพรปีใหม่ 2570" hidden>
+        <p class="greeting-text">ขอให้ทุกคนมีความสุข สุขภาพแข็งแรง<br>ตลอดปีใหม่นี้</p>
+        <div class="greeting-divider" aria-hidden="true"></div>
+        <div class="greeting-sign">
+          <span class="greeting-from">ด้วยความปรารถนาดีจาก</span>
+          <span class="greeting-brand brand-name">หัวเชื้อสตูดิโอ</span>
+        </div>
+      </article>
+      <div class="countdown-actions">
+        <a class="btn countdown-enter" href="#home" data-route="home">เข้าสู่เว็บไซต์</a>
+        <button class="btn alt countdown-fire-btn" id="testFinal10" type="button">ทดสอบ 10 วิสุดท้าย</button>
+        <button class="btn alt countdown-fire-btn" id="testFireworks" type="button">ทดสอบจุดพลุ</button>
+        <button class="btn alt countdown-fire-btn" id="fireworksSound" type="button" aria-pressed="false">เปิดเสียงพลุ</button>
+        <button class="btn alt countdown-fire-btn" id="shareCountdown" type="button">คัดลอกลิงก์</button>
+      </div>
+      <p class="countdown-hint">แตะหรือคลิกบนท้องฟ้าเพื่อจุดพลุได้</p>
+    </div>
+  </section>
+
+  <!-- ============ HOME (CINEMATIC PORTFOLIO STYLE) ============ -->
+  <section id="view-home" data-view="home" hidden>
+    <section id="pf-hero" class="pf-screen">
+      <h1><span data-t="name"></span><span class="pf-role" data-t="role"></span></h1>
+      <div class="pf-sign" data-t="signature" aria-hidden="true"></div>
+      <div id="pf-collage">
+        <div id="floats"></div>
+        <div id="pf-portrait"><img data-img="portrait" alt="โลโก้ หัวเชื้อสตูดิโอ"></div>
+      </div>
+      <div id="pf-wipe"></div>
+    </section>
+
+    <section id="pf-story" class="pf-screen">
+      <h2 data-t="statement"></h2>
+      <div class="pf-win"><img data-img="storyPhoto" alt="ภาพเรื่องราว หัวเชื้อสตูดิโอ"></div>
+      <div id="pf-about">
+        <h3>รู้จักหัวเชื้อ</h3>
+        <p data-t="about"></p>
+        <div class="pf-stats" id="stats"></div>
+      </div>
+    </section>
+
+    <section id="pf-work" class="pf-screen">
+      <div id="ring"></div>
+      <h2 id="pf-title"></h2>
+      <div id="pf-bar"><i></i></div>
+    </section>
+
+    <section id="pf-quote" class="pf-screen">
+      <h2>“เรา <span id="pf-peek"><img data-img="quotePhoto" alt="ภาพกิจกรรม หัวเชื้อสตูดิโอ"></span> ทำอะไร”</h2>
+    </section>
+
+    <section id="pf-services">
+      <div class="pf-panel" id="svc"></div>
+    </section>
+
+    <section id="pf-brands">
+      <h2>Find us everywhere</h2>
+      <div class="pf-row" id="row" aria-hidden="true"></div>
+      <div id="follow"></div>
+    </section>
+
+    <section id="pf-team">
+      <h2>แก๊งหัวเชื้อ</h2>
+      <div class="pf-crew" id="crew"></div>
+      <p>ร่วมสร้างสรรค์ผลงานเป็นบางโอกาส: ปุ๊ก และ ดาว</p>
+    </section>
+
+    <section id="pf-process">
+      <h2>เบื้องหลังการทำงาน</h2>
+      <div id="steps"></div>
+    </section>
+
+    <section id="pf-contact">
+      <div>
+        <h2 data-t="cta"></h2>
+        <p>ทักมาคุยกันได้ทาง Instagram</p>
+        <p style="margin-top:20px"><a class="pf-btn" href="https://www.instagram.com/huachuea.studio" target="_blank" rel="noopener noreferrer">@huachuea.studio</a></p>
+      </div>
+      <div class="pf-big"><span data-t="name"></span><span class="pf-sign" data-t="signature" aria-hidden="true"></span></div>
+    </section>
+  </section>
+
+  <!-- ============ VIDEOS (kept for future use) ============ -->
+  <section id="view-videos" data-view="videos" hidden>
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">คลิปและคอนเทนต์ <span>หัวเชื้อ</span></h2>
+        <p class="section-sub">เลือกหมวดหมู่ที่ต้องการดู หรือกดที่การ์ดเพื่อเปิดคลิป</p>
+      </div>
+      <a class="btn" href="#game-card" data-route="game-card">ไปเล่นเกมไพ่</a>
+    </div>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="กรองหมวดหมู่คลิป"></div>
+    <div class="video-grid" id="allVideoGrid"></div>
+
+    <div class="notice-box">
+      <strong>วิธีใส่คลิปจริงของช่อง:</strong> เปิดไฟล์ <code>js/data/channel.js</code> แล้วแก้ไขข้อมูลใน <code>CHANNEL_DATA.videos</code>
+    </div>
+  </section>
+
+  <!-- ============ CARD GAME ============ -->
+  <section id="view-game-card" data-view="game-card" hidden>
+    <div class="game-shell">
+      <div class="game-topbar">
+        <a class="btn alt game-back-btn" href="#home" data-route="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>หน้าแรก</span>
+        </a>
+        <button id="gear" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>ตั้งค่าเสียง</span>
+        </button>
+      </div>
+
+      <h1 class="game-title">การ์ดหัวเชื้อ</h1>
+      <p class="game-subtitle">เกมไพ่ปาร์ตี้พร้อมเสียงพากย์ไทย สำหรับ 3–15 คน</p>
+
+      <section id="setup">
+        <div id="fan">
+          <img style="--r:-16deg;animation-delay:.08s" src="assets/images/logo.png" alt="">
+          <img style="--r:16deg;animation-delay:.18s" src="assets/images/logo.png" alt="">
+          <img style="--r:0deg;animation-delay:.28s" src="assets/images/logo.png" alt="ไพ่หัวเชื้อสตูดิโอ">
+        </div>
+        <label class="game-field-label" for="names">ใส่ชื่อผู้เล่น บรรทัดละคน (3–15 คน)</label>
+        <textarea id="names" rows="5" placeholder="ตัวอย่าง&#10;ต้น&#10;มิ้นท์&#10;บีม" aria-label="ชื่อผู้เล่น"></textarea>
+        <button id="start" type="button">เริ่มเกม</button>
+        <p id="err" role="alert"></p>
+      </section>
+
+      <section id="game" hidden>
+        <p id="turn" aria-live="polite"></p>
+        <div id="card" role="button" tabindex="0" aria-label="จั่วการ์ด">
+          <div id="inner">
+            <div class="face"><img src="assets/images/logo.png" alt="หลังการ์ด หัวเชื้อสตูดิโอ"></div>
+            <div class="face" id="front" aria-live="polite"><div id="type"></div><div id="text"></div></div>
+          </div>
+        </div>
+        <div class="game-actions">
+          <button id="draw" type="button">จั่วการ์ด</button>
+          <div class="game-actions-row">
+            <button id="skip" type="button" class="alt" hidden>ข้าม (คนละครั้ง)</button>
+            <button id="again" type="button" class="alt">ฟังอีกครั้ง</button>
+          </div>
+        </div>
+        <ul id="held"></ul>
+        <details>
+          <summary>เพิ่มการ์ดของวงเรา</summary>
+          <select id="kind" aria-label="ประเภทการ์ด">
+            <option value="c">ท้าทาย</option>
+            <option value="h">คาแรคเตอร์</option>
+          </select>
+          <input id="new" placeholder="พิมพ์คำสั่งบนการ์ด" aria-label="คำสั่งบนการ์ด">
+          <button id="add" type="button">เพิ่มการ์ด</button>
+          <p id="added" role="status"></p>
+        </details>
+        <button id="reset" type="button" class="alt">เริ่มใหม่</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / CONTACT (kept for future use) ============ -->
+  <section id="view-about" data-view="about" hidden>
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">เกี่ยวกับ <span class="brand-name">หัวเชื้อสตูดิโอ</span></h2>
+        <p class="section-sub">ติดตามช่องทางโซเชียลและติดต่องานได้ที่นี่</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="panel">
+        <h3>เราคือใคร?</h3>
+        <p id="aboutText"><span class="brand-name">หัวเชื้อสตูดิโอ</span> คือช่องที่สร้างคอนเทนต์สนุก ๆ เกมโชว์วงเพื่อน และกิจกรรมปาร์ตี้อย่าง "การ์ดหัวเชื้อ" ให้ทุกคนเอาไปเล่นสร้างสีสันในวงกันได้ง่าย ๆ</p>
+        <div class="about-brand">
+          <img src="assets/images/logo.png" alt="โลโก้ หัวเชื้อสตูดิโอ">
+          <div>
+            <div class="about-brand-name brand-name">หัวเชื้อสตูดิโอ</div>
+            <div class="about-brand-sub">คอนเทนต์ เกม ความฮา</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>ช่องทางโซเชียล</h3>
+        <p class="section-sub">อัปเดตลิงก์จริงได้ใน <code>js/data/channel.js</code></p>
+        <div class="social-list" id="socialList"></div>
+      </div>
+
+      <div class="panel panel-wide">
+        <h3>ติดต่องาน / สปอนเซอร์ / คอลแลป</h3>
+        <p class="section-sub">แก้ไขอีเมลติดต่อจริงได้ใน <code>js/data/channel.js</code></p>
+        <div class="contact-email" id="contactEmail">contact@huachueastudio.example</div>
+        <button id="copyEmail" type="button">คัดลอกอีเมล</button>
+        <span id="copyStatus" class="copy-status" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div>© 2026 <strong class="brand-name" style="color:var(--y)">หัวเชื้อสตูดิโอ</strong></div>
+    <div class="footer-links">
+      <a href="#home" data-route="home">หน้าแรก</a>
+      <a href="#game-card" data-route="game-card">เกมไพ่</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="pop" aria-label="ตั้งค่าเสียง">
+  <h2>ตั้งค่าเสียง</h2>
+  <div id="popbody">
+    <button id="mute" type="button" class="alt" aria-pressed="false">ปิดเสียง</button>
+    <label>เสียงเว็บ (ชื่อผู้เล่น / การ์ดเพิ่มเอง)
+      <select id="vsel" aria-label="เสียงอ่านชื่อผู้เล่น"></select>
+    </label>
+    <label>ความเร็วเสียง
+      <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="1">
+    </label>
+    <p id="voice" role="status"></p>
+  </div>
+  <button id="close" type="button">ปิดหน้าต่าง</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/data/channel.js"></script>
+<script src="js/data/cards.js"></script>
+<script src="js/core/router.js"></script>
+<script src="js/pages/channel.js"></script>
+<script src="js/pages/countdown.js"></script>
+<script src="js/pages/portfolio.js"></script>
+<script src="js/pages/card-game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
