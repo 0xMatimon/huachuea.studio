@@ -174,16 +174,20 @@ body[data-page="game-card"] :focus-visible{outline-color:var(--accent)}
 .nav-menu{
   display:flex;
   align-items:center;
-  gap:4px;
+  gap:2px;
+  overflow-x:auto;
+  scrollbar-width:none;
 }
+.nav-menu::-webkit-scrollbar{display:none}
 .nav-link{
-  padding:7px 16px;
+  padding:7px 14px;
   border-radius:99px;
   font:500 .92rem var(--font-main);
   color:rgba(255,255,255,.86);
   background:transparent;
   border:0;
   cursor:pointer;
+  flex-shrink:0;
   transition:background-color .18s ease,color .18s ease;
 }
 .nav-link:hover{color:#fff;background:rgba(255,255,255,.1)}
@@ -195,6 +199,7 @@ body[data-page="game-card"] :focus-visible{outline-color:var(--accent)}
   color:var(--ink);
   background:var(--accent);
   font-weight:700;
+  margin-left:2px;
 }
 .nav-link.game-pill:hover{background:#ffca38;color:var(--ink)}
 .nav-link.game-pill.active{
@@ -202,10 +207,9 @@ body[data-page="game-card"] :focus-visible{outline-color:var(--accent)}
   color:var(--ink);
 }
 
-@media(max-width:480px){
-  .brand span{font-size:.92rem}
-  .nav-link{padding:6px 12px;font-size:.86rem}
-  .nav-wrap{padding:4px 5px 4px 8px;gap:4px}
+@media(max-width:520px){
+  .nav-link{padding:6px 10px;font-size:.82rem}
+  .nav-wrap{padding:4px;gap:2px}
 }
 
 /* ---------- Buttons & Shared Layout ---------- */

@@ -24,6 +24,10 @@
   <div class="nav-wrap">
     <nav class="nav-menu" id="navMenu" aria-label="เมนูหลัก">
       <a class="nav-link" href="#home" data-route="home">หน้าแรก</a>
+      <a class="nav-link" href="#pf-story" data-scroll="pf-story">เรา</a>
+      <a class="nav-link" href="#pf-work" data-scroll="pf-work">ผลงาน</a>
+      <a class="nav-link" href="#pf-team" data-scroll="pf-team">ทีม</a>
+      <a class="nav-link" href="#pf-contact" data-scroll="pf-contact">ติดต่อ</a>
       <a class="nav-link game-pill" href="#game-card" data-route="game-card">เกมไพ่</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="เปิดเมนู" hidden></button>
@@ -34,6 +38,18 @@
 
   <!-- ============ COUNTDOWN (INITIAL LANDING) ============ -->
   <section id="view-countdown" data-view="countdown">
+    <button class="countdown-sound-fab" id="fireworksSound" type="button" aria-pressed="false" aria-label="เปิดเสียงพลุ" title="เปิดเสียงพลุ">
+      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
     <div class="countdown-sky" aria-hidden="true">
       <canvas id="fireworksCanvas"></canvas>
       <svg class="countdown-skyline" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" fill="none">
@@ -107,9 +123,6 @@
       </article>
       <div class="countdown-actions">
         <a class="btn countdown-enter" href="#home" data-route="home">เข้าสู่เว็บไซต์</a>
-        <button class="btn alt countdown-fire-btn" id="testFinal10" type="button">ทดสอบ 10 วิสุดท้าย</button>
-        <button class="btn alt countdown-fire-btn" id="testFireworks" type="button">ทดสอบจุดพลุ</button>
-        <button class="btn alt countdown-fire-btn" id="fireworksSound" type="button" aria-pressed="false">เปิดเสียงพลุ</button>
         <button class="btn alt countdown-fire-btn" id="shareCountdown" type="button">คัดลอกลิงก์</button>
       </div>
       <p class="countdown-hint">แตะหรือคลิกบนท้องฟ้าเพื่อจุดพลุได้</p>

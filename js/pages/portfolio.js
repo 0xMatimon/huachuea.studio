@@ -46,6 +46,16 @@ window.Huachuea = window.Huachuea || {};
         src: 'assets/images/works/work-04.jpg',
         youtubeId: '5L8Fvuc9qvY',
         youtubeEmbed: 'https://www.youtube.com/embed/5L8Fvuc9qvY?si=VG9NB-KfLIOteCDc'
+      },
+      {
+        title: 'ตอนใหม่ เร็ว ๆ นี้',
+        isTeaser: true,
+        teaserLabel: 'ตอนใหม่ เร็ว ๆ นี้',
+        teaserTitle: 'ทริปลับล่าสุด',
+        teaserAction: 'กดเพื่อเปิดดูคำใบ้',
+        clueCoords: '17.80°N, 98.43°E',
+        clueText: 'ทางไกล ดอยสูง อากาศหนาว',
+        clueNote: 'เจอกันเร็ว ๆ นี้ บน YouTube '
       }
     ],
     services: [
@@ -134,6 +144,49 @@ window.Huachuea = window.Huachuea || {};
     return i;
   }
 
+  function teaserCard(w) {
+    const wrap = el('div', 'pf-teaser');
+    wrap.setAttribute('role', 'button');
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('aria-pressed', 'false');
+    wrap.setAttribute('aria-label', w.teaserLabel + ' — ' + w.teaserAction);
+
+    const inner = el('div', 'pf-teaser-inner');
+
+    const front = el('div', 'pf-teaser-face pf-teaser-front');
+    front.append(
+      el('span', 'pf-teaser-label', w.teaserLabel),
+      el('h3', 'pf-teaser-title', w.teaserTitle),
+      el('span', 'pf-teaser-cta', w.teaserAction)
+    );
+
+    const back = el('div', 'pf-teaser-face pf-teaser-back');
+    const note = el('p', 'pf-teaser-note');
+    note.append(document.createTextNode(w.clueNote), el('span', 'brand-name', 'หัวเชื้อสตูดิโอ'));
+    back.append(
+      el('span', 'pf-teaser-coords', w.clueCoords),
+      el('h3', 'pf-teaser-clue', w.clueText),
+      note,
+      el('span', 'pf-teaser-close', 'กดอีกครั้งเพื่อปิด')
+    );
+
+    inner.append(front, back);
+    wrap.append(inner);
+
+    const toggle = () => {
+      const flipped = wrap.classList.toggle('is-flipped');
+      wrap.setAttribute('aria-pressed', String(flipped));
+    };
+    wrap.onclick = toggle;
+    wrap.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    };
+    return wrap;
+  }
+
   function youtubeFrame(w) {
     const f = document.createElement('iframe');
     f.src = w.youtubeEmbed;
@@ -216,8 +269,12 @@ window.Huachuea = window.Huachuea || {};
     const ringEl = document.getElementById('ring');
     if (ringEl) {
       ringEl.replaceChildren(...SITE.works.map((w, i) => {
-        const c = el('figure', 'pf-card');
-        c.append(w.youtubeEmbed ? youtubeFrame(w) : media(w.src, 'ผลงาน ' + (i + 1), w.youtubeId));
+        const c = el('figure', 'pf-card' + (w.isTeaser ? ' pf-card-teaser' : ''));
+        if (w.isTeaser) {
+          c.append(teaserCard(w));
+        } else {
+          c.append(w.youtubeEmbed ? youtubeFrame(w) : media(w.src, 'ผลงาน ' + (i + 1), w.youtubeId));
+        }
         c.setAttribute('aria-label', w.title);
         return c;
       }));

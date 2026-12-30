@@ -21,8 +21,6 @@ window.Huachuea = window.Huachuea || {};
     const elMinutes = document.getElementById('cdMinutes');
     const elSeconds = document.getElementById('cdSeconds');
     const canvas = document.getElementById('fireworksCanvas');
-    const testBtn = document.getElementById('testFireworks');
-    const testFinalBtn = document.getElementById('testFinal10');
     const soundBtn = document.getElementById('fireworksSound');
     const shareBtn = document.getElementById('shareCountdown');
     const finalNum = document.getElementById('countdownFinal');
@@ -263,18 +261,13 @@ window.Huachuea = window.Huachuea || {};
       }
     }
 
-    if (testBtn) {
-      testBtn.onclick = () => {
-        if (soundEnabled) ensureAudioCtx();
-        launchVolley(6);
-      };
-    }
-
     if (soundBtn) {
       soundBtn.onclick = () => {
         soundEnabled = !soundEnabled;
+        const label = soundEnabled ? 'ปิดเสียงพลุ' : 'เปิดเสียงพลุ';
         soundBtn.setAttribute('aria-pressed', String(soundEnabled));
-        soundBtn.textContent = soundEnabled ? 'ปิดเสียงพลุ' : 'เปิดเสียงพลุ';
+        soundBtn.setAttribute('aria-label', label);
+        soundBtn.title = label;
         if (soundEnabled) {
           ensureAudioCtx();
           launchVolley(2);
@@ -323,43 +316,16 @@ window.Huachuea = window.Huachuea || {};
     });
 
     /* ---------------- Countdown Logic ---------------- */
-    let demoTargetTime = null;
-
-    if (testFinalBtn) {
-      testFinalBtn.onclick = () => {
-        if (demoTargetTime !== null) {
-          demoTargetTime = null;
-          testFinalBtn.textContent = 'ทดสอบ 10 วิสุดท้าย';
-          testFinalBtn.setAttribute('aria-pressed', 'false');
-          stopAutoShow();
-          update();
-          return;
-        }
-        demoTargetTime = Date.now() + 10000;
-        testFinalBtn.textContent = 'กลับเวลานับจริง';
-        testFinalBtn.setAttribute('aria-pressed', 'true');
-        if (soundEnabled) ensureAudioCtx();
-        update();
-      };
-    }
-
     const FIXED_TARGET_YEAR = 2027; // ปีใหม่ 2570 (2027) — ล็อกเวลาเป้าหมายเป็นเที่ยงคืนเวลาไทย (+07:00)
     const START_TIME_MS = Date.parse(`${FIXED_TARGET_YEAR - 1}-01-01T00:00:00+07:00`);
     const TARGET_TIME_MS = Date.parse(`${FIXED_TARGET_YEAR}-01-01T00:00:00+07:00`);
 
     function getTargetInfo(now) {
-      if (demoTargetTime !== null) {
-        if (now.getTime() >= demoTargetTime) {
-          return { celebrating: true, isDemo: true, targetYear: FIXED_TARGET_YEAR, startTime: demoTargetTime - 10000, targetTime: demoTargetTime };
-        }
-        return { celebrating: false, isDemo: true, targetYear: FIXED_TARGET_YEAR, startTime: demoTargetTime - 10000, targetTime: demoTargetTime };
-      }
-
       if (now.getTime() >= TARGET_TIME_MS) {
-        return { celebrating: true, isDemo: false, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS };
+        return { celebrating: true, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS };
       }
 
-      return { celebrating: false, isDemo: false, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS };
+      return { celebrating: false, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS };
     }
 
     function update() {
