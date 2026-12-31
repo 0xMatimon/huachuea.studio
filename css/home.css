@@ -5,11 +5,7 @@
   overflow:hidden;
   background:linear-gradient(180deg,#090d1f 0%,#14235a 58%,#0e1634 86%,#0c0c10 100%);
 }
-<<<<<<< Updated upstream
-.countdown-sound-fab{
-=======
 .countdown-settings-fab{
->>>>>>> Stashed changes
   position:absolute;
   top:max(18px,env(safe-area-inset-top));
   right:max(18px,env(safe-area-inset-right));
@@ -25,30 +21,11 @@
   display:grid;
   place-items:center;
 }
-<<<<<<< Updated upstream
-.countdown-sound-fab:hover{
-=======
 .countdown-settings-fab:hover{
->>>>>>> Stashed changes
   background:rgba(250,248,240,.14);
   border-color:var(--accent);
   color:var(--accent);
 }
-<<<<<<< Updated upstream
-.countdown-sound-fab svg{
-  width:21px;
-  height:21px;
-  display:block;
-}
-.countdown-sound-fab .icon-on{display:none}
-.countdown-sound-fab[aria-pressed="true"]{
-  background:rgba(255,189,11,.18);
-  border-color:var(--accent);
-  color:var(--accent);
-}
-.countdown-sound-fab[aria-pressed="true"] .icon-muted{display:none}
-.countdown-sound-fab[aria-pressed="true"] .icon-on{display:block}
-=======
 .countdown-settings-fab svg{
   width:22px;
   height:22px;
@@ -199,7 +176,6 @@
 .cd-close-btn{
   margin-top:20px;
 }
->>>>>>> Stashed changes
 .countdown-sky{
   position:absolute;
   inset:0;

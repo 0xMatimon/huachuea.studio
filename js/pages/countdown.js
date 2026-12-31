@@ -21,12 +21,9 @@ window.Huachuea = window.Huachuea || {};
     const elMinutes = document.getElementById('cdMinutes');
     const elSeconds = document.getElementById('cdSeconds');
     const canvas = document.getElementById('fireworksCanvas');
-<<<<<<< Updated upstream
-=======
     const settingsBtn = document.getElementById('countdownSettingsBtn');
     const settingsDialog = document.getElementById('countdownSettingsDialog');
     const closeSettingsBtn = document.getElementById('closeCountdownSettings');
->>>>>>> Stashed changes
     const soundBtn = document.getElementById('fireworksSound');
     const soundText = document.getElementById('fireworksSoundText');
     const fireworkTextInput = document.getElementById('fireworkTextInput');
@@ -923,8 +920,6 @@ window.Huachuea = window.Huachuea || {};
       showTimers = [];
     }
 
-<<<<<<< Updated upstream
-=======
     function closeSettings() {
       if (settingsDialog && settingsDialog.open) settingsDialog.close();
     }
@@ -943,20 +938,15 @@ window.Huachuea = window.Huachuea || {};
       closeSettingsBtn.onclick = closeSettings;
     }
 
->>>>>>> Stashed changes
     if (soundBtn) {
       soundBtn.onclick = () => {
         soundEnabled = !soundEnabled;
         const label = soundEnabled ? 'ปิดเสียงพลุ' : 'เปิดเสียงพลุ';
         soundBtn.setAttribute('aria-pressed', String(soundEnabled));
         soundBtn.setAttribute('aria-label', label);
-<<<<<<< Updated upstream
-        soundBtn.title = label;
-=======
         if (soundText) {
           soundText.textContent = soundEnabled ? 'เปิดเสียงอยู่ (แตะเพื่อปิด)' : 'ปิดเสียงอยู่ (แตะเพื่อเปิด)';
         }
->>>>>>> Stashed changes
         if (soundEnabled) {
           ensureAudioCtx();
           launchVolley(2);
@@ -1040,15 +1030,6 @@ window.Huachuea = window.Huachuea || {};
     const FIXED_TARGET_YEAR = 2027; // ปีใหม่ 2570 (2027) — ล็อกเวลาเป้าหมายเป็นเที่ยงคืนเวลาไทย (+07:00)
     const START_TIME_MS = Date.parse(`${FIXED_TARGET_YEAR - 1}-01-01T00:00:00+07:00`);
     const TARGET_TIME_MS = Date.parse(`${FIXED_TARGET_YEAR}-01-01T00:00:00+07:00`);
-<<<<<<< Updated upstream
-
-    function getTargetInfo(now) {
-      if (now.getTime() >= TARGET_TIME_MS) {
-        return { celebrating: true, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS };
-      }
-
-      return { celebrating: false, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS };
-=======
     let testTargetTime = null;
     let lastFinalSec = null;
 
@@ -1090,7 +1071,6 @@ window.Huachuea = window.Huachuea || {};
       }
 
       return { celebrating: false, targetYear: FIXED_TARGET_YEAR, startTime: START_TIME_MS, targetTime: TARGET_TIME_MS, isTest: false };
->>>>>>> Stashed changes
     }
 
     function update() {
