@@ -37,7 +37,7 @@ window.Huachuea = window.Huachuea || {};
     if (!grid || !elDays || !elHours || !elMinutes || !elSeconds) return;
 
     /* ---------------- Synthesized Firework Audio (Web Audio API) ---------------- */
-    let soundEnabled = false;
+    let soundEnabled = true;
     let audioCtx = null;
 
     function ensureAudioCtx() {
@@ -47,6 +47,17 @@ window.Huachuea = window.Huachuea || {};
       if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
+
+    function unlockAudioOnGesture() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioCtx();
+      if (ac && ac.state === 'running') {
+        document.removeEventListener('pointerdown', unlockAudioOnGesture);
+        document.removeEventListener('keydown', unlockAudioOnGesture);
+      }
+    }
+    document.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+    document.addEventListener('keydown', unlockAudioOnGesture);
 
     let lastBoomTime = 0;
 
