@@ -38,6 +38,7 @@
 
   <!-- ============ COUNTDOWN (INITIAL LANDING) ============ -->
   <section id="view-countdown" data-view="countdown">
+<<<<<<< Updated upstream
     <button class="countdown-sound-fab" id="fireworksSound" type="button" aria-pressed="false" aria-label="เปิดเสียงพลุ" title="เปิดเสียงพลุ">
       <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -48,6 +49,12 @@
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+=======
+    <button class="countdown-settings-fab" id="countdownSettingsBtn" type="button" aria-haspopup="dialog" aria-controls="countdownSettingsDialog" aria-label="ตั้งค่า" title="ตั้งค่า">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+>>>>>>> Stashed changes
       </svg>
     </button>
     <div class="countdown-sky" aria-hidden="true">
@@ -325,6 +332,43 @@
     </div>
   </div>
 </footer>
+
+<dialog id="countdownSettingsDialog" class="cd-dialog" aria-label="ตั้งค่าหน้านับถอยหลัง">
+  <h2>ตั้งค่า</h2>
+  <div class="cd-dialog-body">
+    <div class="cd-setting-group">
+      <span class="cd-setting-label">เสียงพลุและนับถอยหลัง</span>
+      <button id="fireworksSound" type="button" class="cd-sound-btn" aria-pressed="false" aria-label="เปิดเสียงพลุ">
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="fireworksSoundText">ปิดเสียงอยู่ (แตะเพื่อเปิด)</span>
+      </button>
+    </div>
+    <div class="cd-setting-group">
+      <span class="cd-setting-label">ข้อความพลุ</span>
+      <div class="cd-text-row">
+        <input id="fireworkTextInput" type="text" class="cd-text-input" maxlength="18" placeholder="เช่น 2570, HNY, หัวเชื้อ" aria-label="ข้อความพลุ">
+        <button id="launchTextFirework" type="button" class="cd-launch-btn">จุดเลย</button>
+      </div>
+      <p class="cd-setting-note">เว้นว่างไว้เพื่อสลับคำอัตโนมัติ (2570 / HNY 2027 / สวัสดีปีใหม่)</p>
+    </div>
+    <div class="cd-setting-group">
+      <span class="cd-setting-label">ทดสอบระบบนับถอยหลัง</span>
+      <button id="testCountdown10" type="button" class="cd-test-btn">ทดสอบ 10 วิ</button>
+      <button id="resetCountdownTest" type="button" class="cd-reset-btn" hidden>กลับไปเวลาจริง</button>
+      <p class="cd-setting-note" id="testCountdownStatus" role="status">จำลองช่วง 10 วินาทีสุดท้ายก่อนขึ้นปีใหม่ 2570</p>
+    </div>
+  </div>
+  <button id="closeCountdownSettings" type="button" class="cd-close-btn">ปิดหน้าต่าง</button>
+</dialog>
 
 <dialog id="pop" aria-label="ตั้งค่าเสียง">
   <h2>ตั้งค่าเสียง</h2>
